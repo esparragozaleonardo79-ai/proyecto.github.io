@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Conocimientos 2026 - TESOEM</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a2e4f 0%, #1a1a2e 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .background {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('fondo contador.avif') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    header {
+      width: 100%;
+      padding: 2.5rem 1rem 2rem;
+      background: #fffffff2;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .header-content {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-left img, .logo-right img {
+      max-height: 145px;
+      width: auto;
+      transition: all 0.5s ease;
+    }
+
+    .logo-left img:hover, .logo-right img:hover {
+      transform: scale(1.08);
+    }
+
+    .center-title {
+      flex: 2;
+      text-align: center;
+    }
+
+    .center-title h2 {
+      font-size: 2.7rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.7rem;
+      color: #000000;
+      font-weight: bold;
+      background: rgba(255,255,255,0.95);
+      padding: 10px 40px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .main {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #ff0000;
+      letter-spacing: 1px;
+    }
+
+    
+    .circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 8px solid white;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .circle-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .date-big {
+      font-size: 3.2rem;
+      font-weight: bold;
+      color: #00f5ff;
+    }
+
+    .btn {
+      margin-top: 1rem;
+      padding: 16px 60px;
+      font-size: 1.45rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #0b8c4f, #d4af37);
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 900px){
+
+  .header-content{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .main{
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .card{
+    width: 100%;
+  }
+
+  .circle{
+    width: 220px;
+    height: 220px;
+  }
+
+  .center-title h2,
+  h2{
+    font-size: 1.8rem !important;
+  }
+
+  .subtitle{
+    font-size: 1.1rem;
+    padding: 10px 20px;
+  }
+
+  .btn{
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+  }
+
+  img{
+    max-width: 100%;
+    height: auto;
+  }
+
+  footer{
+    font-size: 0.9rem;
+    padding: 1rem;
+  }
+}
+   @media (max-width: 600px){
+
+  header{
+    padding: 1.5rem 1rem;
+  }
+
+  .header-content{
+    gap: 10px;
+  }
+
+  .header-content img{
+    max-height: 90px !important;
+  }
+
+  h2{
+    font-size: 1.4rem !important;
+    line-height: 1.3;
+  }
+
+  p{
+    font-size: 1rem !important;
+  }
+
+  .circle{
+    width: 180px;
+    height: 180px;
+  }
+
+  .date-big{
+    font-size: 2.2rem;
+  }
+
+  .btn{
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .card{
+    padding: 1.5rem 1rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+
+  <header>
+  <div class="header-content">
+    
+   
+    <div style="flex: 1; text-align: left;">
+      <img src="logosinfondo1-removebg-preview.png" alt="Contador Público" style="max-height: 140px;">
+    </div>
+
+   
+    <div style="flex: 2; text-align: center;">
+      <h2 style="font-size: 2.9rem; font-weight: 900; color: rgb(0, 0, 0); margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.6);">
+        𝒮𝐼𝑀𝒰𝐿𝒜𝒟𝒪𝑅 𝒟𝐸 𝒞𝒪𝒩𝒪𝒞𝐼𝑀𝐼𝐸𝒩𝒯𝒪𝒮 2026
+      </h2>
+      <p style="font-size: 1.75rem; color: #09ff2a; font-weight: bold; background: #fffffff2; padding: 12px 50px; border-radius: 10px; display: inline-block;">
+        "ÁREA DE FINANZAS"
+      </p>
+    </div>
+
+    
+    <div style="flex: 1; text-align: right;">
+      <img src="logotesoemnuevoi.png" alt="TESOEM" style="max-height: 140px;">
+    </div>
+
+  </div>
+</header>
+
+  <div class="main">
+   
+    <div class="card">
+      <h3>COMITÉ ORGANIZADOR</h3>
+      <p><strong>Mtra. Blanca Areli Torres Anzures</strong></p>
+      <p><strong>Mtra. Adriana Felipa de la Cruz Monroy</strong></p>
+    </div>
+
+   
+    <div class="card">
+      <div class="circle">
+        <img src="Contador-general-portada.jpg" alt="Finanzas">
+        <div class="circle-overlay">
+          <div class="date-big">21</div>
+          <div style="font-size:1.4rem;">de mayo</div>
+          <div style="font-size:2.3rem; margin-top:8px;">2026</div>
+        </div>
+      </div>
+      <h2>Simulador de Finanzas</h2>
+      <button onclick="irAlSimulador()" class="btn">
+        INICIAR SIMULADOR
+      </button>
+    </div>
+
+   
+    <div class="card">
+      <h3>COMITÉ ORGANIZADOR</h3>
+      <p><strong>Mtra. Karen Jaquelin Rangel Argüel</strong></p>
+    </div>
+  </div>
+
+  <footer style="margin-top: auto; padding: 2rem; text-align: center; background: rgba(0,0,0,0.5); width: 100%;">
+    <p>© 2026 - Tecnológico de Estudios Superiores del Oriente del Estado de México</p>
+  </footer>
+
+  <script>
+    function irAlSimulador() {
+      window.location.href = 'SIMULADOR DE CONOCIEMIENTOS FINANZAS.htm.html';
+    }
+  </script>
+</body>
+</html>
